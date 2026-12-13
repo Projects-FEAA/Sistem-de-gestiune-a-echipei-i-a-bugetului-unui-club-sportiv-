@@ -1,6 +1,6 @@
 package org.sportsclub.dam.sports_club_manager.service.workflow;
-import org.sportsclub.dam.sports_club_manager.domain.enums.PlayerStatus;
-import org.sportsclub.dam.sports_club_manager.domain.model.Contract;
+import org.sportsclub.dam.sports_club_manager.domain.player.Contract;
+import org.sportsclub.dam.sports_club_manager.domain.player.PlayerStatus;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;

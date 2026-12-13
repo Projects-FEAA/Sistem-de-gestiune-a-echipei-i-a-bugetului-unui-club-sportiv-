@@ -1,12 +1,12 @@
 package org.sportsclub.dam.sports_club_manager.service.computation;
 
-import org.sportsclub.dam.sports_club_manager.domain.enums.ExpenseCategory;
-import org.sportsclub.dam.sports_club_manager.domain.enums.IncomeCategory;
-import org.sportsclub.dam.sports_club_manager.domain.enums.TransactionStatus;
-import org.sportsclub.dam.sports_club_manager.domain.model.ExpenseTransaction;
-import org.sportsclub.dam.sports_club_manager.domain.model.IncomeTransaction;
-import org.sportsclub.dam.sports_club_manager.domain.model.SeasonBudget;
-import org.sportsclub.dam.sports_club_manager.domain.model.Transaction;
+import org.sportsclub.dam.sports_club_manager.domain.budget.ExpenseCategory;
+import org.sportsclub.dam.sports_club_manager.domain.budget.ExpenseTransaction;
+import org.sportsclub.dam.sports_club_manager.domain.budget.IncomeCategory;
+import org.sportsclub.dam.sports_club_manager.domain.budget.IncomeTransaction;
+import org.sportsclub.dam.sports_club_manager.domain.budget.SeasonBudget;
+import org.sportsclub.dam.sports_club_manager.domain.budget.Transaction;
+import org.sportsclub.dam.sports_club_manager.domain.budget.TransactionStatus;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;

@@ -1,7 +1,7 @@
 package org.sportsclub.dam.sports_club_manager.service.validation;
 
 import org.sportsclub.dam.sports_club_manager.domain.exception.BusinessRuleViolationException;
-import org.sportsclub.dam.sports_club_manager.domain.model.SeasonBudget;
+import org.sportsclub.dam.sports_club_manager.domain.budget.SeasonBudget;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;

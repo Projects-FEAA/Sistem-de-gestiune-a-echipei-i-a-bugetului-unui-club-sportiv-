@@ -1,16 +1,23 @@
 package org.sportsclub.dam.sports_club_manager.service.workflow;
 
-import org.sportsclub.dam.sports_club_manager.domain.enums.ExpenseCategory;
-import org.sportsclub.dam.sports_club_manager.domain.enums.IncomeCategory;
-import org.sportsclub.dam.sports_club_manager.domain.enums.UserRole;
-import org.sportsclub.dam.sports_club_manager.domain.model.*;
+import org.sportsclub.dam.sports_club_manager.domain.budget.ExpenseCategory;
+import org.sportsclub.dam.sports_club_manager.domain.budget.ExpenseTransaction;
+import org.sportsclub.dam.sports_club_manager.domain.budget.IncomeCategory;
+import org.sportsclub.dam.sports_club_manager.domain.budget.IncomeTransaction;
+import org.sportsclub.dam.sports_club_manager.domain.budget.PlayerExpenseTransaction;
+import org.sportsclub.dam.sports_club_manager.domain.budget.Season;
+import org.sportsclub.dam.sports_club_manager.domain.budget.SeasonBudget;
+import org.sportsclub.dam.sports_club_manager.domain.budget.Transaction;
 import org.sportsclub.dam.sports_club_manager.domain.exception.EntityNotFoundException;
+import org.sportsclub.dam.sports_club_manager.domain.player.Player;
+import org.sportsclub.dam.sports_club_manager.domain.user.User;
+import org.sportsclub.dam.sports_club_manager.domain.user.UserRole;
+import org.sportsclub.dam.sports_club_manager.infrastructure.IPlayerRepository;
+import org.sportsclub.dam.sports_club_manager.infrastructure.ISeasonBudgetRepository;
 import org.sportsclub.dam.sports_club_manager.service.audit.AuditAction;
 import org.sportsclub.dam.sports_club_manager.service.audit.AuditService;
 import org.sportsclub.dam.sports_club_manager.service.validation.DomainValidationService;
 import org.sportsclub.dam.sports_club_manager.service.validation.RoleAuthorizationService;
-import org.sportsclub.dam.sports_club_manager.infrastructure.budget.SeasonBudgetStore;
-import org.sportsclub.dam.sports_club_manager.infrastructure.player.PlayerStore;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -19,13 +26,13 @@ import java.util.UUID;
 
 @Service
 public class TransactionWorkflowService implements TransactionWorkflow {
-    private final SeasonBudgetStore budgets;
-    private final PlayerStore players;
+    private final ISeasonBudgetRepository budgets;
+    private final IPlayerRepository players;
     private final DomainValidationService validation;
     private final RoleAuthorizationService authorization;
     private final AuditService audit;
 
-    public TransactionWorkflowService(SeasonBudgetStore budgets, PlayerStore players,
+    public TransactionWorkflowService(ISeasonBudgetRepository budgets, IPlayerRepository players,
                                       DomainValidationService validation,
                                       RoleAuthorizationService authorization,
                                       AuditService audit) {
@@ -47,7 +54,7 @@ public class TransactionWorkflowService implements TransactionWorkflow {
         authorization.require(actor, UserRole.FINANCIAL);
         SeasonBudget budget = budget(season);
         IncomeTransaction transaction = new IncomeTransaction(
-                budget.getId(), category, amount, date, description);
+                budget, category, amount, date, description);
         return save(budget, transaction, actor, "Income " + amount);
     }
 
@@ -57,7 +64,7 @@ public class TransactionWorkflowService implements TransactionWorkflow {
         authorization.require(actor, UserRole.FINANCIAL);
         SeasonBudget budget = budget(season);
         ExpenseTransaction transaction = new ExpenseTransaction(
-                budget.getId(), category, amount, date, description);
+                budget, category, amount, date, description);
         return save(budget, transaction, actor, "Expense " + amount);
     }
 
@@ -65,11 +72,11 @@ public class TransactionWorkflowService implements TransactionWorkflow {
     public Transaction recordPlayerExpense(Season season, UUID playerId, BigDecimal amount,
                                            LocalDate date, String description, User actor) {
         authorization.require(actor, UserRole.FINANCIAL);
-        players.findById(playerId)
+        Player player = players.findById(playerId)
                 .orElseThrow(() -> new EntityNotFoundException("Player not found: " + playerId));
         SeasonBudget budget = budget(season);
         PlayerExpenseTransaction transaction = new PlayerExpenseTransaction(
-                budget.getId(), playerId, amount, date, description);
+                budget, player, amount, date, description);
         return save(budget, transaction, actor, "Player salary expense " + amount + " for " + playerId);
     }
 

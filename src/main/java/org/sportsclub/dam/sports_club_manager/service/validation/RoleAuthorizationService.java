@@ -1,8 +1,8 @@
 package org.sportsclub.dam.sports_club_manager.service.validation;
 
-import org.sportsclub.dam.sports_club_manager.domain.enums.UserRole;
 import org.sportsclub.dam.sports_club_manager.domain.exception.UnauthorizedOperationException;
-import org.sportsclub.dam.sports_club_manager.domain.model.User;
+import org.sportsclub.dam.sports_club_manager.domain.user.User;
+import org.sportsclub.dam.sports_club_manager.domain.user.UserRole;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;

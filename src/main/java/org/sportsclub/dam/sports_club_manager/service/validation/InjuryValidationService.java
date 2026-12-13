@@ -1,7 +1,7 @@
 package org.sportsclub.dam.sports_club_manager.service.validation;
 
 import org.sportsclub.dam.sports_club_manager.domain.exception.BusinessRuleViolationException;
-import org.sportsclub.dam.sports_club_manager.domain.model.Injury;
+import org.sportsclub.dam.sports_club_manager.domain.player.Injury;
 import org.springframework.stereotype.Service;
 
 @Service

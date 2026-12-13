@@ -1,6 +1,8 @@
 package org.sportsclub.dam.sports_club_manager.service.workflow;
-import org.sportsclub.dam.sports_club_manager.domain.enums.ContractType;
-import org.sportsclub.dam.sports_club_manager.domain.model.*;
+import org.sportsclub.dam.sports_club_manager.domain.budget.Season;
+import org.sportsclub.dam.sports_club_manager.domain.player.Contract;
+import org.sportsclub.dam.sports_club_manager.domain.player.ContractType;
+import org.sportsclub.dam.sports_club_manager.domain.user.User;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.UUID;

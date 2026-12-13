@@ -1,10 +1,10 @@
 package org.sportsclub.dam.sports_club_manager.service.workflow;
 
-import org.sportsclub.dam.sports_club_manager.domain.enums.ExpenseCategory;
-import org.sportsclub.dam.sports_club_manager.domain.enums.IncomeCategory;
-import org.sportsclub.dam.sports_club_manager.domain.model.Season;
-import org.sportsclub.dam.sports_club_manager.domain.model.Transaction;
-import org.sportsclub.dam.sports_club_manager.domain.model.User;
+import org.sportsclub.dam.sports_club_manager.domain.budget.ExpenseCategory;
+import org.sportsclub.dam.sports_club_manager.domain.budget.IncomeCategory;
+import org.sportsclub.dam.sports_club_manager.domain.budget.Season;
+import org.sportsclub.dam.sports_club_manager.domain.budget.Transaction;
+import org.sportsclub.dam.sports_club_manager.domain.user.User;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

@@ -1,6 +1,6 @@
 package org.sportsclub.dam.sports_club_manager.service.audit;
 
-import org.sportsclub.dam.sports_club_manager.domain.model.User;
+import org.sportsclub.dam.sports_club_manager.domain.user.User;
 import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.List;

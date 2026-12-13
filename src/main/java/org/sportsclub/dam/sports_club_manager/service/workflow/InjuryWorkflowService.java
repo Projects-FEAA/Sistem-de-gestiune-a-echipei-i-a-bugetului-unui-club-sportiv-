@@ -1,6 +1,6 @@
 package org.sportsclub.dam.sports_club_manager.service.workflow;
-import org.sportsclub.dam.sports_club_manager.domain.model.Injury;
-import org.sportsclub.dam.sports_club_manager.domain.model.User;
+import org.sportsclub.dam.sports_club_manager.domain.player.Injury;
+import org.sportsclub.dam.sports_club_manager.domain.user.User;
 import java.time.LocalDate;
 import java.util.UUID;
 public interface InjuryWorkflowService {

@@ -3,7 +3,12 @@ package org.sportsclub.dam.sports_club_manager.service.validation;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
 import org.sportsclub.dam.sports_club_manager.domain.exception.BusinessRuleViolationException;
-import org.sportsclub.dam.sports_club_manager.domain.model.*;
+import org.sportsclub.dam.sports_club_manager.domain.budget.SeasonBudget;
+import org.sportsclub.dam.sports_club_manager.domain.budget.Transaction;
+import org.sportsclub.dam.sports_club_manager.domain.player.Contract;
+import org.sportsclub.dam.sports_club_manager.domain.player.Injury;
+import org.sportsclub.dam.sports_club_manager.domain.player.Player;
+import org.sportsclub.dam.sports_club_manager.domain.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
