@@ -1,5 +1,6 @@
 package org.sportsclub.dam.sports_club_manager.application;
 
+import jakarta.validation.Valid;
 import org.sportsclub.dam.sports_club_manager.domain.budget.SeasonBudget;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -19,11 +20,11 @@ public interface SeasonBudgetRESTDataService {
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
-    SeasonBudget create(@RequestBody SeasonBudget budget);
+    SeasonBudget create(@Valid @RequestBody SeasonBudget budget);
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     @ResponseBody
-    SeasonBudget update(@PathVariable("id") UUID id, @RequestBody SeasonBudget budget);
+    SeasonBudget update(@PathVariable("id") UUID id, @Valid @RequestBody SeasonBudget budget);
 
     @DeleteMapping("/{id}")
     void delete(@PathVariable("id") UUID id);

@@ -11,6 +11,7 @@ import org.sportsclub.dam.sports_club_manager.infrastructure.IUserEntityFactory;
 import org.sportsclub.dam.sports_club_manager.infrastructure.IUserRepository;
 import org.sportsclub.dam.sports_club_manager.services.validation.IDomainValidationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,6 +21,7 @@ import java.util.UUID;
 
 @RestController
 @Transactional
+@PreAuthorize("hasRole('MANAGER')")
 public class UserRESTDataServiceImpl implements UserRESTDataService {
     @Autowired
     private IUserRepository userRepository;

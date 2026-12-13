@@ -7,6 +7,7 @@ import org.sportsclub.dam.sports_club_manager.infrastructure.IPlayerEntityFactor
 import org.sportsclub.dam.sports_club_manager.infrastructure.IPlayerRepository;
 import org.sportsclub.dam.sports_club_manager.services.validation.IDomainValidationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -26,12 +27,14 @@ public class PlayerRESTDataServiceImpl implements PlayerRESTDataService {
     private IDomainValidationService validation;
 
     @Override
+    @PreAuthorize("hasAnyRole('COACH', 'MANAGER', 'FINANCIAL', 'DOCTOR')")
     @Transactional(readOnly = true)
     public List<Player> list() {
         return playerRepository.findAll();
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('COACH', 'MANAGER', 'FINANCIAL', 'DOCTOR')")
     @Transactional(readOnly = true)
     public Player getById(UUID id) {
         return playerRepository.findById(id)
@@ -39,6 +42,7 @@ public class PlayerRESTDataServiceImpl implements PlayerRESTDataService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('COACH', 'MANAGER')")
     public Player create(Player incoming) {
         Player player = playerFactory.create(
                 incoming.getName(), incoming.getBirthDate(),
@@ -47,13 +51,15 @@ public class PlayerRESTDataServiceImpl implements PlayerRESTDataService {
             player.deactivate();
         }
         validation.validate(player);
-        if (player.getJerseyNumber() != null && playerRepository.existsByJerseyNumber(player.getJerseyNumber())) {
+        if (incoming.getJerseyNumber() != null
+                && playerRepository.existsByJerseyNumber(incoming.getJerseyNumber())) {
             throw new DuplicateEntityException("Jersey number is already assigned.");
         }
         return playerRepository.save(player);
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('COACH', 'MANAGER')")
     public Player update(UUID id, Player incoming) {
         Player existing = getById(id);
         if (incoming.getJerseyNumber() != null
@@ -72,6 +78,7 @@ public class PlayerRESTDataServiceImpl implements PlayerRESTDataService {
     }
 
     @Override
+    @PreAuthorize("hasAnyRole('COACH', 'MANAGER')")
     public void delete(UUID id) {
         if (!playerRepository.existsById(id)) {
             throw new EntityNotFoundException("Player not found: " + id);

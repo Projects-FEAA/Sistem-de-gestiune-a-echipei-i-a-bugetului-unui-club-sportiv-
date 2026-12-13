@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.sportsclub.dam.sports_club_manager.domain.AuditedEntity;
+import org.sportsclub.dam.sports_club_manager.infrastructure.converter.UserRoleConverter;
 import org.sportsclub.dam.sports_club_manager.domain.player.Player;
 
 import java.util.Locale;
@@ -38,7 +39,7 @@ public class User extends AuditedEntity {
 
     @NotNull
     @JsonProperty
-    @Enumerated(EnumType.STRING)
+    @Convert(converter = UserRoleConverter.class)
     @Column(nullable = false, length = 24)
     private UserRole role;
 
