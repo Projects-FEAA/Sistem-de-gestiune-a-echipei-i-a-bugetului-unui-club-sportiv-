@@ -101,6 +101,10 @@ public class Player extends AuditedEntity {
         contracts.add(contract);
     }
 
+    public void removeContract(UUID contractId) {
+        contracts.removeIf(c -> c.getId().equals(contractId));
+    }
+
     public void addInjury(Injury injury) {
         if (injury == null || injury.getPlayer() == null || !id.equals(injury.getPlayer().getId()))
             throw new BusinessRuleViolationException("Injury must belong to this player.");

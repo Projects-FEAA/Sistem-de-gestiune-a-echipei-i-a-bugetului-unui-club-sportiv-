@@ -1,24 +1,24 @@
-package org.sportsclub.dam.sports_club_manager.service;
+package org.sportsclub.dam.sports_club_manager.services.computation;
 
 import org.junit.jupiter.api.Test;
-import org.sportsclub.dam.sports_club_manager.domain.enums.ExpenseCategory;
-import org.sportsclub.dam.sports_club_manager.domain.enums.IncomeCategory;
-import org.sportsclub.dam.sports_club_manager.domain.model.*;
-import org.sportsclub.dam.sports_club_manager.service.computation.*;
+import org.sportsclub.dam.sports_club_manager.domain.budget.*;
+import org.sportsclub.dam.sports_club_manager.domain.player.Contract;
+import org.sportsclub.dam.sports_club_manager.domain.player.ContractType;
+import org.sportsclub.dam.sports_club_manager.domain.player.Player;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class ComputationServiceTest {
     @Test
     void contractCostUsesAnnualSalaryAndTransferFee() {
-        Contract contract = new Contract(UUID.randomUUID(), org.sportsclub.dam.sports_club_manager.domain.enums.ContractType.PERMANENT,
+        Player player = new Player("Alex", LocalDate.of(2000, 1, 1), "Forward", 9);
+        Contract contract = new Contract(player, ContractType.PERMANENT,
                 null, new BigDecimal("1200"), new BigDecimal("5000"),
                 LocalDate.of(2026, 7, 1), null);
-        ContractCostComputationService service = new ContractCostComputationService();
+        ContractCostComputationServiceImpl service = new ContractCostComputationServiceImpl();
         assertEquals(0, service.annualSalary(contract).compareTo(new BigDecimal("14400")));
         assertEquals(0, service.activationCost(contract).compareTo(new BigDecimal("19400")));
     }
@@ -26,20 +26,19 @@ class ComputationServiceTest {
     @Test
     void budgetReportSeparatesIncomeAndExpenseCategoriesAndIgnoresReversedTransactions() {
         SeasonBudget budget = new SeasonBudget(new Season(2026, 2027), new BigDecimal("1000"));
-        budget.addTransaction(new IncomeTransaction(budget.getId(), IncomeCategory.OTHER,
+        budget.addTransaction(new IncomeTransaction(budget, IncomeCategory.OTHER,
                 new BigDecimal("250"), LocalDate.now(), "Sponsor"));
-        budget.addTransaction(new IncomeTransaction(budget.getId(), IncomeCategory.TICKETS,
+        budget.addTransaction(new IncomeTransaction(budget, IncomeCategory.TICKETS,
                 new BigDecimal("50"), LocalDate.now(), "Tickets"));
-        budget.addTransaction(new ExpenseTransaction(budget.getId(), ExpenseCategory.TRAVEL,
+        budget.addTransaction(new ExpenseTransaction(budget, ExpenseCategory.TRAVEL,
                 new BigDecimal("100"), LocalDate.now(), "Travel"));
 
-        ExpenseTransaction reversedExpense = new ExpenseTransaction(budget.getId(), ExpenseCategory.EQUIPMENT,
+        ExpenseTransaction reversedExpense = new ExpenseTransaction(budget, ExpenseCategory.EQUIPMENT,
                 new BigDecimal("25"), LocalDate.now(), "Reversed purchase");
         budget.addTransaction(reversedExpense);
         budget.reverseTransaction(reversedExpense.getId());
 
-        BudgetReportComputationService reports =
-                new BudgetReportComputationService(new BudgetComputationService());
+        BudgetReportComputationServiceImpl reports = new BudgetReportComputationServiceImpl();
         BudgetReport report = reports.compute(budget);
 
         assertEquals(0, report.remaining().compareTo(new BigDecimal("1200")));
@@ -53,14 +52,14 @@ class ComputationServiceTest {
 
     @Test
     void playerExpenseIsAlsoAnExpenseAndRetainsPlayerAssociation() {
-        UUID playerId = UUID.randomUUID();
+        Player player = new Player("Alex", LocalDate.of(2000, 1, 1), "Forward", 9);
         SeasonBudget budget = new SeasonBudget(new Season(2026, 2027), new BigDecimal("2000"));
         PlayerExpenseTransaction salary = new PlayerExpenseTransaction(
-                budget.getId(), playerId, new BigDecimal("500"), LocalDate.now(), "Monthly salary");
+                budget, player, new BigDecimal("500"), LocalDate.now(), "Monthly salary");
         budget.addTransaction(salary);
 
-        assertEquals(playerId, salary.getPlayerId());
+        assertEquals(player.getId(), salary.getPlayer().getId());
         assertEquals(0, budget.getSpent().compareTo(new BigDecimal("500")));
-        assertEquals(0, salary.getCategory().name().compareTo("SALARIES"));
+        assertEquals("SALARIES", salary.getCategory().name());
     }
 }
