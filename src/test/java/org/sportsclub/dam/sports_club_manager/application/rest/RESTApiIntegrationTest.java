@@ -1,7 +1,7 @@
 package org.sportsclub.dam.sports_club_manager.application.rest;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
@@ -34,7 +34,7 @@ class RESTApiIntegrationTest {
 
     @Autowired private IUserRepository userRepository;
     @Autowired private PasswordEncoder passwordEncoder;
-    @Autowired private ObjectMapper objectMapper;
+    @Autowired private JsonMapper objectMapper;
 
     private final RestTemplate restTemplate = new RestTemplate();
 
@@ -65,7 +65,7 @@ class RESTApiIntegrationTest {
                 PLAYER_RESOURCE, HttpMethod.POST, new HttpEntity<>(createJson, headers), String.class);
         assertEquals(200, created.getStatusCode().value());
         JsonNode createdPlayer = objectMapper.readTree(created.getBody());
-        UUID playerId = UUID.fromString(createdPlayer.path("id").asText());
+        UUID playerId = UUID.fromString(createdPlayer.path("id").asString());
 
         // 2. Read the created player by id.
         ResponseEntity<String> fetched = restTemplate.exchange(
