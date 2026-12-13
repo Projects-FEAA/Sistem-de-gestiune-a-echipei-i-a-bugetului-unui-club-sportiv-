@@ -1,5 +1,6 @@
 package org.sportsclub.dam.sports_club_manager.domain.budget;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import org.sportsclub.dam.sports_club_manager.domain.player.Player;
@@ -11,6 +12,7 @@ import java.time.LocalDate;
 @DiscriminatorValue("PLAYER_EXPENSE")
 public class PlayerExpenseTransaction extends ExpenseTransaction {
     @NotNull
+    @JsonProperty
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "player_id")
     private Player player;

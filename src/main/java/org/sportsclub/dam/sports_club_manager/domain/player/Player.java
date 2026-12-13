@@ -1,5 +1,9 @@
 package org.sportsclub.dam.sports_club_manager.domain.player;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonRootName;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -19,41 +23,52 @@ import java.util.UUID;
 @Table(name = "players", uniqueConstraints = {
         @UniqueConstraint(name = "uk_players_jersey_number", columnNames = "jersey_number")
 })
+@JsonRootName("player")
+@JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler", "availableForSelection"}, allowGetters = true)
 public class Player extends AuditedEntity {
     @Id
+    @JsonProperty
     private UUID id;
 
     @NotBlank
+    @JsonProperty
     @Column(nullable = false, length = 120)
     private String name;
 
     @NotNull
+    @JsonProperty
     @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 
     @NotBlank
+    @JsonProperty
     @Column(nullable = false, length = 80)
     private String position;
 
+    @JsonProperty
     @Column(name = "jersey_number")
     private Integer jerseyNumber;
 
     @NotNull
+    @JsonProperty
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 24)
     private PlayerStatus status;
 
+    @JsonProperty
     @Column(name = "manually_inactive", nullable = false)
     private boolean manuallyInactive;
 
     @Valid
     @OneToMany(mappedBy = "player", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     @Fetch(FetchMode.SUBSELECT)
+    @JsonManagedReference("player-contracts")
     private List<Contract> contracts = new ArrayList<>();
 
     @Valid
     @OneToMany(mappedBy = "player", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     @Fetch(FetchMode.SUBSELECT)
+    @JsonManagedReference("player-injuries")
     private List<Injury> injuries = new ArrayList<>();
 
     protected Player() { }

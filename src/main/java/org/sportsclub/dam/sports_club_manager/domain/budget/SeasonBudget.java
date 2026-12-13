@@ -1,5 +1,9 @@
 package org.sportsclub.dam.sports_club_manager.domain.budget;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonRootName;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -20,22 +24,28 @@ import java.util.UUID;
 @Table(name = "season_budgets", uniqueConstraints = {
         @UniqueConstraint(name = "uk_budget_season", columnNames = {"season_start_year", "season_end_year"})
 })
+@JsonRootName("seasonBudget")
+@JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler", "income", "spent", "remaining"}, allowGetters = true)
 public class SeasonBudget extends AuditedEntity {
     @Id
+    @JsonProperty
     private UUID id;
 
     @NotNull
     @Embedded
+    @JsonProperty
     private Season season;
 
     @NotNull
     @Positive
+    @JsonProperty
     @Column(name = "total_amount", nullable = false, precision = 14, scale = 2)
     private BigDecimal totalAmount;
 
     @Valid
     @OneToMany(mappedBy = "budget", cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     @Fetch(FetchMode.SUBSELECT)
+    @JsonManagedReference("budget-transactions")
     private List<Transaction> transactions = new ArrayList<>();
 
     protected SeasonBudget() { }
@@ -71,9 +81,15 @@ public class SeasonBudget extends AuditedEntity {
         transaction.reverse();
     }
 
-    public BigDecimal getIncome() { return sum(TransactionType.INCOME); }
-    public BigDecimal getSpent() { return sum(TransactionType.EXPENSE); }
-    public BigDecimal getRemaining() { return totalAmount.add(getIncome()).subtract(getSpent()); }
+    public void updateTotalAmount(BigDecimal totalAmount) {
+        if (totalAmount == null || totalAmount.signum() <= 0)
+            throw new IllegalArgumentException("Budget total must be positive.");
+        this.totalAmount = totalAmount;
+    }
+
+    @JsonProperty("income") public BigDecimal getIncome() { return sum(TransactionType.INCOME); }
+    @JsonProperty("spent") public BigDecimal getSpent() { return sum(TransactionType.EXPENSE); }
+    @JsonProperty("remaining") public BigDecimal getRemaining() { return totalAmount.add(getIncome()).subtract(getSpent()); }
 
     private BigDecimal sum(TransactionType type) {
         return transactions.stream()

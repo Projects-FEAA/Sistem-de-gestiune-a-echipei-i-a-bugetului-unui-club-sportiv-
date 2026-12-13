@@ -1,5 +1,8 @@
 package org.sportsclub.dam.sports_club_manager.domain.player;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -15,41 +18,51 @@ import java.util.UUID;
 @Table(name = "contracts", indexes = {
         @Index(name = "idx_contracts_player", columnList = "player_id")
 })
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Contract extends AuditedEntity {
     @Id
+    @JsonProperty
     private UUID id;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "player_id", nullable = false)
+    @JsonBackReference("player-contracts")
     private Player player;
 
     @NotNull
+    @JsonProperty
     @Enumerated(EnumType.STRING)
     @Column(name = "contract_type", nullable = false, length = 24)
     private ContractType contractType;
 
+    @JsonProperty
     @Column(name = "origin_club", length = 150)
     private String originClub;
 
     @NotNull
     @Positive
+    @JsonProperty
     @Column(name = "monthly_salary", nullable = false, precision = 14, scale = 2)
     private BigDecimal monthlySalary;
 
     @NotNull
     @PositiveOrZero
+    @JsonProperty
     @Column(name = "transfer_fee", nullable = false, precision = 14, scale = 2)
     private BigDecimal transferFee;
 
     @NotNull
+    @JsonProperty
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
 
+    @JsonProperty
     @Column(name = "end_date")
     private LocalDate endDate;
 
     @NotNull
+    @JsonProperty
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 24)
     private ContractStatus status;

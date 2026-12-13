@@ -1,5 +1,8 @@
 package org.sportsclub.dam.sports_club_manager.domain.player;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -13,28 +16,35 @@ import java.util.UUID;
 @Table(name = "injuries", indexes = {
         @Index(name = "idx_injuries_player_status", columnList = "player_id,status")
 })
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Injury extends AuditedEntity {
     @Id
+    @JsonProperty
     private UUID id;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "player_id", nullable = false)
+    @JsonBackReference("player-injuries")
     private Player player;
 
     @NotBlank
+    @JsonProperty
     @Column(nullable = false, length = 120)
     private String type;
 
     @NotNull
+    @JsonProperty
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
 
     @NotNull
+    @JsonProperty
     @Column(name = "expected_return_date", nullable = false)
     private LocalDate expectedReturn;
 
     @NotNull
+    @JsonProperty
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 24)
     private InjuryStatus status;

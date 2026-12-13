@@ -1,5 +1,10 @@
 package org.sportsclub.dam.sports_club_manager.domain.budget;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -20,33 +25,47 @@ import java.util.UUID;
 @Check(constraints = "transaction_kind <> 'PLAYER_EXPENSE' OR player_id IS NOT NULL")
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "transaction_kind", discriminatorType = DiscriminatorType.STRING)
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "kind")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = IncomeTransaction.class, name = "INCOME"),
+        @JsonSubTypes.Type(value = ExpenseTransaction.class, name = "EXPENSE"),
+        @JsonSubTypes.Type(value = PlayerExpenseTransaction.class, name = "PLAYER_EXPENSE")
+})
 public abstract class Transaction extends AuditedEntity {
     @Id
+    @JsonProperty
     private UUID id;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "season_budget_id", nullable = false)
+    @JsonBackReference("budget-transactions")
     private SeasonBudget budget;
 
     @NotNull
+    @JsonProperty
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 24)
     private TransactionType type;
 
     @NotNull
     @Positive
+    @JsonProperty
     @Column(nullable = false, precision = 14, scale = 2)
     private BigDecimal amount;
 
     @NotNull
+    @JsonProperty
     @Column(nullable = false)
     private LocalDate date;
 
+    @JsonProperty
     @Column(length = 500)
     private String description;
 
     @NotNull
+    @JsonProperty
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 24)
     private TransactionStatus status;
