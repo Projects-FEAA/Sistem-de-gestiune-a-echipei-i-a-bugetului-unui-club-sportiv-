@@ -22,7 +22,7 @@ Windows PowerShell:
 
 ```powershell
 $env:DB_PASSWORD = "your_local_password"
-.`mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
 The application listens on port `8088` and uses the context path `/sportsclub`. Hibernate uses `ddl-auto=update` to create or update the schema.
