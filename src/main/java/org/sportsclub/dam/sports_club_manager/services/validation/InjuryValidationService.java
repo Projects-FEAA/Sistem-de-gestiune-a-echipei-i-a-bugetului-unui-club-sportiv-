@@ -8,13 +8,9 @@ import org.springframework.stereotype.Service;
 public class InjuryValidationService implements DomainValidator<Injury> {
     @Override
     public void validate(Injury injury) {
-        if (injury == null) {
-            throw new BusinessRuleViolationException("Injury cannot be null.");
-        }
-        if (injury.getStartDate() != null && injury.getExpectedReturn() != null
-                && !injury.getExpectedReturn().isAfter(injury.getStartDate())) {
+        if (injury == null || !injury.hasValidDates()) {
             throw new BusinessRuleViolationException(
-                    "Injury expected return date must be after the start date.");
+                    "Injury dates and player association are invalid.");
         }
     }
 }
