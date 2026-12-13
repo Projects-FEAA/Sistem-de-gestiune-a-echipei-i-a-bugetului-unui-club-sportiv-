@@ -21,7 +21,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
 
-import java.time.LocalDate;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -54,10 +53,7 @@ class RESTApiIntegrationTest {
         User manager = userRepository.save(
                 new User(username, passwordHash, UserRole.MANAGER, null));
 
-        HttpHeaders headers = new HttpHeaders();
-        headers.setBasicAuth(username, rawPassword);
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        headers.setAccept(java.util.List.of(MediaType.APPLICATION_JSON));
+        HttpHeaders headers = new SecurityHeadersFactory(username, rawPassword).generateHTTPHeaders();
 
         // 1. Create a player through the repository-backed REST resource.
         String originalName = TestDataSupport.uniqueName("RESTPlayer");
@@ -117,6 +113,5 @@ class RESTApiIntegrationTest {
         assertFalse(users.getBody().contains(rawPassword));
 
         assertTrue(userRepository.findById(manager.getId()).isPresent());
-        assertTrue(LocalDate.of(2001, 1, 2).isBefore(LocalDate.now()));
     }
 }
