@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 
 @Component
-public class SeasonBudgetEntityFactoryJPA implements ISeasonBudgetEntityFactory {
+public class SeasonBudgetEntityFactory implements ISeasonBudgetEntityFactory {
     @Override
     public SeasonBudget create(Season season, BigDecimal totalAmount) {
         return new SeasonBudget(season, totalAmount);

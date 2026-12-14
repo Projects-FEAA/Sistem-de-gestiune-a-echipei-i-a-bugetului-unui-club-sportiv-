@@ -9,11 +9,11 @@ import org.springframework.stereotype.Component;
 import java.util.UUID;
 
 @Component
-public class UserEntityFactoryJPA implements IUserEntityFactory {
+public class UserEntityFactory implements IUserEntityFactory {
     private final PasswordEncoder passwordEncoder;
     private final IPlayerRepository playerRepository;
 
-    public UserEntityFactoryJPA(PasswordEncoder passwordEncoder, IPlayerRepository playerRepository) {
+    public UserEntityFactory(PasswordEncoder passwordEncoder, IPlayerRepository playerRepository) {
         this.passwordEncoder = passwordEncoder;
         this.playerRepository = playerRepository;
     }
